@@ -2,6 +2,16 @@
 
 All notable changes to the dev-squad plugin are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.43.0] — `memory-compress` skill: file-compression counterpart to lakonik
+
+**Why:** `inject-workflow-state.sh` caps `.dev-squad/{memory,gotchas,record}.md` by line count (`tail -N`, v4.41.0), but that doesn't touch how many tokens each line costs. Adapted [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)'s `caveman-compress` skill (MIT) to apply `dev-squad:lakonik`'s own compression rules to a static file on disk, shrinking the per-line cost of every re-injection — same lever as lakonik, applied to files instead of live conversation.
+
+### Added
+- **`skills/memory-compress/SKILL.md`** + `scripts/{detect,compress,validate,cli}.py` — `detect.py` classifies file type (natural-language vs code/config, pure heuristic), `validate.py` structurally diffs original vs compressed (heading count, code blocks, URLs, paths, inline code — all exact-match, zero LLM tokens), `compress.py` calls Claude to do the actual rewrite and retries via targeted fix (not recompression) up to 2 times on validation failure, restoring the original untouched if still failing. Refuses files that look like secrets/credentials or exceed 500KB. Backs up the original outside the project tree, byte-verified before the source file is overwritten.
+- **Prompts retargeted from "caveman-speak" to `dev-squad:lakonik`'s own rules** — a file compressed by this skill reads in the same register as an agent running in lakonik mode, one compression philosophy instead of two competing dialects.
+- **Deliberate, scoped exception to the no-headless-automation stance**: `compress.py`'s `call_claude()` shells out to `claude --print` as a subprocess (falls back from the `anthropic` SDK when `ANTHROPIC_API_KEY` isn't set — the subprocess path uses desktop/subscription auth, no API key required). User-approved after the tradeoff was flagged; scoped to this one-shot maintenance tool only, not the autonomous build/audit/ship swarm (`feedback_dev_squad_automation_no_headless` still governs that).
+- **`CLAUDE.md`** — documented in the Skills section alongside `lakonik`.
+
 ## [4.42.0] — `lakonik` token-efficient narration mode wired into all 11 agents
 
 **Why:** Agent turn-by-turn narration (status updates, preamble, restating the task before doing it) is pure overhead — tokens spent on commentary instead of work, adding up across a full swarm run. The user authored `skills/lakonik/SKILL.md`, a token-efficient communication mode with built-in guardrails (code/commits/PRs/deliverable docs always stay normal prose), and asked for it to be bundled into the plugin and reliably applied by every agent — not just something that fires when the interactive session happens to load it.
