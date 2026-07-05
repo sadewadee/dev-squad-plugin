@@ -19,9 +19,14 @@ rm -f "$DS/.hook-reminded" 2>/dev/null
 [ -d "$DS" ] || exit 0
 
 # 0. L0 — System of Record (structured, versioned, authoritative; injected FIRST — wins on conflict)
+#    Tail-limited: append-only means newest entries (which supersede older ones on the same
+#    fact) are at the bottom — an uncapped cat would also re-inject the full, ever-growing
+#    file on every single subagent dispatch across a long workflow.
 if [ -f "$DS/record.md" ]; then
   echo "=== SYSTEM OF RECORD (.dev-squad/record.md — AUTHORITATIVE: on conflict with any other memory, this wins) ==="
-  cat "$DS/record.md"
+  RECORD_LINES=$(wc -l < "$DS/record.md")
+  tail -100 "$DS/record.md"
+  [ "$RECORD_LINES" -gt 100 ] && echo "[... $((RECORD_LINES - 100)) earlier line(s) not shown — read .dev-squad/record.md directly for full history ...]"
   echo ""
 fi
 
@@ -58,17 +63,25 @@ PY
   fi
 fi
 
-# 2. L3 — working memory (decisions/conventions). Head-limited to keep context small.
+# 2. L3 — working memory (decisions/conventions). Tail-limited: agents append via Edit, so
+#    newest decisions are at the bottom — a head cap would silently hide everything past the
+#    cutoff forever instead of just the oldest, least-relevant entries.
 if [ -f "$DS/memory.md" ]; then
   echo "=== PROJECT MEMORY (.dev-squad/memory.md — read before acting; do NOT re-derive decisions already made) ==="
-  head -80 "$DS/memory.md"
+  MEMORY_LINES=$(wc -l < "$DS/memory.md")
+  tail -80 "$DS/memory.md"
+  [ "$MEMORY_LINES" -gt 80 ] && echo "[... $((MEMORY_LINES - 80)) earlier line(s) not shown — read .dev-squad/memory.md directly, or ask the coordinator to curate/prune it ...]"
   echo ""
 fi
 
-# 3. L4 — known traps (mistakes not to repeat)
+# 3. L4 — known traps (mistakes not to repeat). Tail-limited: same unbounded-growth risk as
+#    memory.md — entries accumulate per-mistake with no cap, so an uncapped cat would re-inject
+#    the full, ever-growing file on every single subagent dispatch across a long workflow.
 if [ -f "$DS/gotchas.md" ]; then
   echo "=== KNOWN TRAPS (.dev-squad/gotchas.md — do NOT repeat these) ==="
-  cat "$DS/gotchas.md"
+  GOTCHAS_LINES=$(wc -l < "$DS/gotchas.md")
+  tail -60 "$DS/gotchas.md"
+  [ "$GOTCHAS_LINES" -gt 60 ] && echo "[... $((GOTCHAS_LINES - 60)) earlier line(s) not shown — read .dev-squad/gotchas.md directly for the full list ...]"
   echo ""
 fi
 

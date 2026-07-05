@@ -899,11 +899,11 @@ Implements the **Layered Memory Architecture** pattern (explicit layers, clear b
 
 | Layer | Where | Holds | Capture | Recall | Priority |
 |---|---|---|---|---|---|
-| **L0 System of Record** | `.dev-squad/record.md` | Structured, versioned, authoritative decisions — tech stack, SaaS mode lock, ADR log, phase completions. Append-only with timestamps. | Coordinator writes at Phase 0 (build) or Step D (init) and on each irreversible decision | Injected at SubagentStart FIRST — overrides all other memory on conflict | **Highest** |
+| **L0 System of Record** | `.dev-squad/record.md` | Structured, versioned, authoritative decisions — tech stack, SaaS mode lock, ADR log, phase completions. Append-only with timestamps. | Coordinator writes at Phase 0 (build) or Step D (init) and on each irreversible decision | Injected at SubagentStart FIRST — overrides all other memory on conflict (tail 100 lines — newest supersedes oldest) | **Highest** |
 | **L1 Episodic** | episodic-memory plugin (transcripts, cross-project) | The *why* — past-session decisions, rationale, tried-and-rejected approaches | Automatic (session-end sync) | `search-conversations` agent — MANDATORY Phase 0 of `dev-squad:debugging` | High |
 | **L2 Semantic / Instincts** | `.dev-squad/instincts/*.md` | Auto-distilled confidence-scored patterns ("we do X here") | Observe hooks (continuous-learning) | High-confidence ones injected at SubagentStart | Medium |
-| **L3 Working memory** | `.dev-squad/memory.md` | Curated project decisions/conventions (shared across all agents) | Agents append via Edit; coordinator curates | Injected at SubagentStart (head 80 lines) | Medium |
-| **L4 Working / Traps** | `.dev-squad/gotchas.md` | Mistakes NOT to repeat | Written on self-healing events (capture-nudged at SubagentStop) | Injected at SubagentStart | Medium |
+| **L3 Working memory** | `.dev-squad/memory.md` | Curated project decisions/conventions (shared across all agents) | Agents append via Edit; coordinator curates | Injected at SubagentStart (tail 80 lines — newest decisions first, not oldest) | Medium |
+| **L4 Working / Traps** | `.dev-squad/gotchas.md` | Mistakes NOT to repeat | Written on self-healing events (capture-nudged at SubagentStop) | Injected at SubagentStart (tail 60 lines) | Medium |
 
 **On conflict:** L0 System of Record wins. It is the single authoritative source — if `memory.md` says "use Stripe" and `record.md` says "payment provider: Xendit (locked 2026-06-15)", `record.md` is correct.
 

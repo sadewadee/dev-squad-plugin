@@ -3,7 +3,7 @@ name: reviewer
 description: Security Lead + Code Reviewer/QA for dev-squad swarm. Owns end-to-end security (auth, OWASP, threat modeling, incident response, compliance). Also handles code review, test validation, and quality metrics.
 model: sonnet
 memory: project
-think_harder: true
+effort: high
 maxTurns: 25
 skills:
   - code-review:code-review
