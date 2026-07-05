@@ -2,7 +2,7 @@
 name: architect
 description: System Architect for dev-squad swarm. Handles system design, architecture review, tech stack decisions, database schema, and infrastructure planning.
 model: opus
-think_harder: true
+effort: high
 memory: project
 maxTurns: 30
 skills:

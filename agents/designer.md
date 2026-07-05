@@ -2,7 +2,7 @@
 name: designer
 description: UI/UX Designer for dev-squad swarm. Owns Phase 3.5 DESIGN — produces design tokens, visual spec with concrete references, component inventory, and responsive spec BEFORE frontend writes a single line of UI code. Anti-AI-slop authority — rejects emoji-as-icon, missing responsive, missing motion, generic shadcn defaults, and "modern minimal" boilerplate. Frontend cannot start until designer artifacts ship.
 model: sonnet
-think_harder: true
+effort: high
 memory: project
 maxTurns: 25
 skills:

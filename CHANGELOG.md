@@ -2,6 +2,19 @@
 
 All notable changes to the dev-squad plugin are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.41.0] — Fix memory/hook injection growth risk + dead `think_harder` field
+
+**Why:** An audit of dev-squad's own memory/hook state found two HIGH-severity context-overflow risks — `gotchas.md` and `record.md` injected via unbounded `cat` on every single subagent dispatch, growing without limit across a long workflow — plus a silent data-loss bug (`memory.md`'s `head -80` cap showed only the OLDEST 80 lines, silently hiding every decision appended after that point, forever) and a dead invented frontmatter field (`think_harder: true`, not a real Claude Code field, silently ignored on 5 agents).
+
+### Fixed
+- **`hooks/inject-workflow-state.sh`** — `record.md` and `gotchas.md` now injected via `tail -100`/`tail -60` with a truncation notice instead of an unbounded `cat`. `memory.md` flipped from `head -80` to `tail -80` (append-only logs must surface the newest entries, which supersede older ones on the same fact, not the oldest) with the same notice.
+- **`agents/{architect,auditor,coordinator,designer,reviewer}.md`** — replaced the invented `think_harder: true` frontmatter (verified against Claude Code's documented subagent fields — not present, silently ignored) with the real `effort: high` field.
+- **`CLAUDE.md`** — corrected a stale doc reference (`memory: true`, an invalid value fixed in v4.22.0) to the actual `memory: project`, and the `think_harder` reference to `effort: high`.
+- **`skills/dev-squad/SKILL.md`** — updated the Layered Memory Architecture table to reflect tail-limiting (was documented as head-limited, which was backwards for growing logs).
+
+### Added
+- **`commands/hook-stocktake.md`** — the audit script now also flags **GROWTH-RISK**: an artifact written in append mode (`>>`) but read via unbounded `cat`/full-read with no `head`/`tail` cap anywhere. Previously the audit only checked write/read existence, not injection cost — it would have marked `gotchas.md`/`record.md` "FRAGILE, acceptable by design" without ever surfacing that the read side re-injected the whole, ever-growing file on every dispatch.
+
 ## [4.29.0] — Auth endpoint gate + large output truncation guidance
 
 **Why:** Two recurring silent failures in production builds. (1) Auth endpoint checks (login, protected-route-no-token, expired-token) were buried in Phase 5.5's wall of steps with no dedicated output section — agents could complete `functional-verification.md` without ever running them, leaving broken login or open protected routes undetected through Phase 5. (2) Backend/frontend agents running large build or test commands hit Claude Code's ~85k char output truncation limit mid-workflow and either lost the error output or silently skipped diagnosis.
