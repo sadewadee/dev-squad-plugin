@@ -3,7 +3,7 @@ name: auditor
 description: Auditor for dev-squad swarm. Runs Phase 5.6 STABILITY EXECUTION (config drift, DB performance, endpoint hammer, failure injection, API pattern compliance) and Phase 5.7 CODE QUALITY METRICS (multi-language tool runner — JS/TS, Go, Python). Runs real tools, not visual review. Detects 500-class bugs, connection leaks, missing indexes, code duplication, dead code, circular deps before ship.
 model: sonnet
 memory: project
-think_harder: true
+effort: high
 maxTurns: 30
 skills:
   - dev-squad:verification

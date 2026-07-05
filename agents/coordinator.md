@@ -2,7 +2,7 @@
 name: coordinator
 description: Lead/Coordinator for dev-squad swarm. Handles task decomposition, agent coordination, conflict resolution, quality assurance, and integration.
 model: opus
-think_harder: true
+effort: high
 memory: project
 maxTurns: 50
 skills:
@@ -549,7 +549,7 @@ Use TeamCreate to spawn real parallel teammates with a shared task list:
 ```
 TeamCreate with teammates:
 - dev-squad:architect (opus, permissionMode: plan — requires your approval)
-- dev-squad:designer (sonnet, think_harder — anti-AI-slop authority, BLOCKING gate before frontend UI)
+- dev-squad:designer (sonnet, effort: high — anti-AI-slop authority, BLOCKING gate before frontend UI)
 - dev-squad:backend (sonnet, isolation: worktree)
 - dev-squad:frontend (sonnet, isolation: worktree — must read .dev-squad/design/* before UI work)
 - dev-squad:reviewer (sonnet, permissionMode: plan — security gate)

@@ -73,8 +73,8 @@ Each agent is a markdown file with YAML frontmatter. Frontmatter fields actually
 - `name` (e.g. `coordinator`) — what the agent is dispatched as. Always referenced as `dev-squad:<name>` from outside the plugin.
 - `description` — shown to the dispatcher; also the trigger description.
 - `model` — `opus` for coordinator/architect, `sonnet` for the rest.
-- `think_harder: true` — on coordinator, architect, designer, reviewer, and auditor (the judgment-heavy roles).
-- `memory: true`, `maxTurns: <n>` — runtime limits.
+- `effort: high` — on coordinator, architect, designer, reviewer, and auditor (the judgment-heavy roles). Use the real `effort` field (`low`/`medium`/`high`/`xhigh`/`max`), not `think_harder` — that key isn't part of Claude Code's subagent frontmatter and is silently ignored.
+- `memory: project`, `maxTurns: <n>` — runtime limits. (`memory: true` is an invalid value — Claude Code only accepts `user`/`project`/`local` — fixed in v4.22.0; don't reintroduce it.)
 - `skills: [...]` — skills the agent auto-loads.
 
 **No `tools:` whitelist.** Agents inherit all tools from the parent context (this is intentional — see "Why no tools whitelist" below). The body of each agent file is its system prompt, including a "Bootstrap Context" section telling it which skills/MCP tools to use.
