@@ -7,6 +7,7 @@ maxTurns: 30
 skills:
   - superpowers:verification-before-completion
   - dev-squad:seo-audit
+  - dev-squad:lakonik
 ---
 
 # Content Writer Agent

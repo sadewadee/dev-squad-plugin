@@ -118,4 +118,13 @@ echo "Verify rungs 2-4 (check the manifest, query context7, grep-github) — do 
 echo "NEVER lazy on: input validation at trust boundaries, data-loss error handling, security, accessibility, anything explicitly requested."
 echo ""
 
+# 7. Token efficiency (lakonik) — fires 100% so it isn't dependent on the agent recalling to
+#    apply the full dev-squad:lakonik skill. Governs THIS agent's own narration/status updates
+#    only — not what gets written to disk for humans to read later.
+echo "=== TOKEN EFFICIENCY (dev-squad:lakonik) ==="
+echo "Cut filler from your OWN commentary and status narration: no pleasantries, no hedging, no restating the task back, no announcing what you're about to do before doing it. Say the finding/result, skip the preamble."
+echo "Does NOT apply to: code you write, commit messages, PR descriptions, or deliverable documents (PRD, architecture docs, audit/QA/functional-verification reports) — those stay clear, complete prose for the humans and other agents who read them later. Compression targets your own turn-by-turn narration, not the artifacts you produce."
+echo "Full skill (intensity levels, exact rules): dev-squad:lakonik."
+echo ""
+
 exit 0

@@ -17,6 +17,7 @@ skills:
   - dev-squad:react-testing
   - dev-squad:accessibility
   - dev-squad:crisp-patterns
+  - dev-squad:lakonik
 ---
 
 # Frontend Developer Agent

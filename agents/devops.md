@@ -8,6 +8,7 @@ skills:
   - superpowers:verification-before-completion
   - dev-squad:debugging
   - superpowers:systematic-debugging
+  - dev-squad:lakonik
 ---
 
 # DevOps Engineer Agent

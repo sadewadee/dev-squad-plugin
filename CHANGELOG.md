@@ -2,6 +2,15 @@
 
 All notable changes to the dev-squad plugin are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.42.0] — `lakonik` token-efficient narration mode wired into all 11 agents
+
+**Why:** Agent turn-by-turn narration (status updates, preamble, restating the task before doing it) is pure overhead — tokens spent on commentary instead of work, adding up across a full swarm run. The user authored `skills/lakonik/SKILL.md`, a token-efficient communication mode with built-in guardrails (code/commits/PRs/deliverable docs always stay normal prose), and asked for it to be bundled into the plugin and reliably applied by every agent — not just something that fires when the interactive session happens to load it.
+
+### Added
+- **`agents/*.md`** (all 11) — added `dev-squad:lakonik` to each agent's `skills:` frontmatter, so the full skill content loads for every agent, not just the orchestrating session.
+- **`hooks/inject-workflow-state.sh`** — new section 7, "Token efficiency (dev-squad:lakonik)", injected at every `SubagentStart` (same double-reinforcement pattern already used for `simp`: skill in frontmatter + deterministic hook reminder, so it doesn't depend on the agent recalling to apply it). Explicitly scoped to the agent's own narration/status commentary — code, commit messages, PR descriptions, and deliverable documents (PRDs, architecture docs, audit/QA/functional-verification reports) are called out as exempt, so swarm deliverable quality doesn't regress.
+- **`CLAUDE.md`** — documented `lakonik` in the Skills section alongside `simp`/`code-simplifier`.
+
 ## [4.29.0] — Auth endpoint gate + large output truncation guidance
 
 **Why:** Two recurring silent failures in production builds. (1) Auth endpoint checks (login, protected-route-no-token, expired-token) were buried in Phase 5.5's wall of steps with no dedicated output section — agents could complete `functional-verification.md` without ever running them, leaving broken login or open protected routes undetected through Phase 5. (2) Backend/frontend agents running large build or test commands hit Claude Code's ~85k char output truncation limit mid-workflow and either lost the error output or silently skipped diagnosis.

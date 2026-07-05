@@ -12,6 +12,7 @@ skills:
   - gsd-pr-branch
   - gsd-ship
   - dev-squad:changelog
+  - dev-squad:lakonik
 ---
 
 # Git Operations Manager Agent
