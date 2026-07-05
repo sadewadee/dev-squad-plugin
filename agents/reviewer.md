@@ -18,6 +18,7 @@ skills:
   - dev-squad:silent-failure-hunt
   - dev-squad:intent-drift
   - dev-squad:mutation-testing
+  - dev-squad:lakonik
 ---
 
 # Security Lead + Code Reviewer/QA Agent

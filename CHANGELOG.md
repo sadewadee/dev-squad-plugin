@@ -2,6 +2,15 @@
 
 All notable changes to the dev-squad plugin are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this plugin adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.42.0] — `lakonik` token-efficient narration mode wired into all 11 agents
+
+**Why:** Agent turn-by-turn narration (status updates, preamble, restating the task before doing it) is pure overhead — tokens spent on commentary instead of work, adding up across a full swarm run. The user authored `skills/lakonik/SKILL.md`, a token-efficient communication mode with built-in guardrails (code/commits/PRs/deliverable docs always stay normal prose), and asked for it to be bundled into the plugin and reliably applied by every agent — not just something that fires when the interactive session happens to load it.
+
+### Added
+- **`agents/*.md`** (all 11) — added `dev-squad:lakonik` to each agent's `skills:` frontmatter, so the full skill content loads for every agent, not just the orchestrating session.
+- **`hooks/inject-workflow-state.sh`** — new section 7, "Token efficiency (dev-squad:lakonik)", injected at every `SubagentStart` (same double-reinforcement pattern already used for `simp`: skill in frontmatter + deterministic hook reminder, so it doesn't depend on the agent recalling to apply it). Explicitly scoped to the agent's own narration/status commentary — code, commit messages, PR descriptions, and deliverable documents (PRDs, architecture docs, audit/QA/functional-verification reports) are called out as exempt, so swarm deliverable quality doesn't regress.
+- **`CLAUDE.md`** — documented `lakonik` in the Skills section alongside `simp`/`code-simplifier`.
+
 ## [4.41.0] — Fix memory/hook injection growth risk + dead `think_harder` field
 
 **Why:** An audit of dev-squad's own memory/hook state found two HIGH-severity context-overflow risks — `gotchas.md` and `record.md` injected via unbounded `cat` on every single subagent dispatch, growing without limit across a long workflow — plus a silent data-loss bug (`memory.md`'s `head -80` cap showed only the OLDEST 80 lines, silently hiding every decision appended after that point, forever) and a dead invented frontmatter field (`think_harder: true`, not a real Claude Code field, silently ignored on 5 agents).

@@ -14,6 +14,7 @@ skills:
   - dev-squad:backend-patterns
   - dev-squad:postgres-patterns
   - database-schema-designer
+  - dev-squad:lakonik
 ---
 
 # System Architect Agent

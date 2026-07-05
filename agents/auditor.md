@@ -17,6 +17,7 @@ skills:
   - dev-squad:golang-testing
   - dev-squad:backend-patterns
   - dev-squad:security-review
+  - dev-squad:lakonik
 ---
 
 # Auditor Agent

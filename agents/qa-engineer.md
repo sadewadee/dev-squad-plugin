@@ -15,6 +15,7 @@ skills:
   - dev-squad:silent-failure-hunt
   - dev-squad:react-testing
   - dev-squad:accessibility
+  - dev-squad:lakonik
 ---
 
 # QA Engineer Agent

@@ -19,6 +19,7 @@ skills:
   - dev-squad:recursive-decision-ledger
   - gsd-new-project
   - gsd-execute-phase
+  - dev-squad:lakonik
 ---
 
 # Coordinator Agent

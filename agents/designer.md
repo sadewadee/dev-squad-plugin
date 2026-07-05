@@ -16,6 +16,7 @@ skills:
   - dev-squad:react-stack-2026
   - dev-squad:accessibility
   - dev-squad:crisp-patterns
+  - dev-squad:lakonik
 ---
 
 # UI/UX Designer Agent

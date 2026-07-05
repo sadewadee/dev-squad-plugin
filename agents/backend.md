@@ -19,6 +19,7 @@ skills:
   - dev-squad:tdd-workflow
   - dev-squad:security-review
   - mcp-builder
+  - dev-squad:lakonik
 ---
 
 # Backend Developer Agent
