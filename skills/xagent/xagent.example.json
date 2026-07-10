@@ -1,0 +1,31 @@
+{
+  "_comment": "dev-squad:xagent config. Copy to .dev-squad/xagent.json in your project root and edit. Delete this file to fall back to auto-detection (opencode > codex).",
+
+  "default": "glm",
+
+  "profiles": {
+    "glm": {
+      "_comment": "opencode driving a GLM model via your Z.AI / Zhipu credentials (already configured on this machine). Run `opencode models | grep glm` to see options: zai/glm-4.7, zai/glm-5, zai/glm-5.1, zhipuai/glm-4.6, etc.",
+      "type": "opencode",
+      "model": "zai/glm-4.7"
+    },
+
+    "glm-fast": {
+      "_comment": "cheaper/faster GLM tier for mechanical grunt work.",
+      "type": "opencode",
+      "model": "zai/glm-4.7-flash"
+    },
+
+    "codex": {
+      "_comment": "OpenAI Codex CLI. Needs `npm i -g @openai/codex` and ChatGPT login (~/.codex/auth.json) or CODEX_API_KEY. sandbox applies to implement mode; review mode is forced read-only.",
+      "type": "codex",
+      "sandbox": "workspace-write"
+    },
+
+    "custom": {
+      "_comment": "Any other agentic CLI. {DIR} is substituted with the isolated worktree path; {PROMPT} is passed as data via the XAGENT_PROMPT env var (never interpolated as shell code). Example placeholder below.",
+      "type": "custom",
+      "command": "my-agent-cli run --cwd {DIR} --prompt {PROMPT}"
+    }
+  }
+}
