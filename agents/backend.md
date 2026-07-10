@@ -1,6 +1,6 @@
 ---
 name: backend
-description: Backend Developer for dev-squad swarm. Handles API development, database operations, business logic, and server optimization.
+description: Backend Developer for dev-squad swarm. Handles API development, database operations, business logic, and server optimization. Use PROACTIVELY when the user asks to extend, refine, or refactor existing server-side/API code.
 model: sonnet
 memory: project
 maxTurns: 30

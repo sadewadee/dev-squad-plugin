@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Security Lead + Code Reviewer/QA for dev-squad swarm. Owns end-to-end security (auth, OWASP, threat modeling, incident response, compliance). Also handles code review, test validation, and quality metrics.
+description: Security Lead + Code Reviewer/QA for dev-squad swarm. Owns end-to-end security (auth, OWASP, threat modeling, incident response, compliance). Also handles code review, test validation, and quality metrics. Use PROACTIVELY when the user asks to refactor, refine, clean up, or simplify already-working code — before the owning code-writer agent starts editing.
 model: sonnet
 memory: project
 effort: high
