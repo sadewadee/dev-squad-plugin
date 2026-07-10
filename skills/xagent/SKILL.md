@@ -22,6 +22,32 @@ the dev-squad session. Two reasons you'd want this:
 This skill is **manual-invoke only**. No agent auto-loads it; nothing runs an external worker
 unless you explicitly ask for it in this session.
 
+## Step 0: Mandatory User Consent Gate
+
+**Before you run xagent.sh for ANY task, you MUST ask the user which tool to use.** This step is
+blocking and non-negotiable. The user decides whether to delegate to an external worker; the agent
+does not unilaterally dispatch it.
+
+**In interactive mode:**
+Use AskUserQuestion to present profile options:
+- **GLM** (via `opencode`, cheaper quota, preferred if available)
+- **Codex** (OpenAI, requires API key or ChatGPT auth, good for GPT-4 second opinion)
+- **Custom** (user-defined CLI in `.dev-squad/xagent.json`, if configured)
+- **Cancel** (do not run xagent; use an in-session subagent instead)
+
+Record the user's choice and proceed with `--profile <selected>` only if they chose a tool (not Cancel).
+
+**In auto mode (workflow-active with mode="auto"):**
+The auto-guard hook will block your AskUserQuestion call and instruct you to infer the choice + log
+it. Infer conservatively:
+- If `opencode` is installed and authed, default to GLM (confidence: med, rationale: already available on this machine, no new auth needed).
+- Else if `codex` is installed, default to Codex (confidence: med).
+- Else if `.dev-squad/xagent.json` defines a custom profile, default to that (confidence: med).
+- Else cancel xagent and use an in-session subagent instead (confidence: high, rationale: no external tool available).
+
+Log your assumption to `.dev-squad/assumption-ledger.md` per auto-guard rules. Then proceed with
+`--profile <inferred>` (or exit with a message if no tool was available).
+
 ## The one rule that makes this safe
 
 dev-squad's safety net — `guard-dangerous-ops`, `guard-unsafe-code`, `auto-lint`,
