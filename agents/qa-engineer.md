@@ -1,6 +1,6 @@
 ---
 name: qa-engineer
-description: QA Engineer for dev-squad swarm. Owns runtime functional verification (Phase 5.5) and fresh-eyes debugging (Investigation Mode). Boots the app, drives the golden path via playwright, audits every interactive element, smoke-tests every API endpoint, captures browser console + network logs. NOT a static reviewer — executes the build and reports what actually breaks at runtime.
+description: QA Engineer for dev-squad swarm. Owns runtime functional verification (Phase 5.5) and fresh-eyes debugging (Investigation Mode). Boots the app, drives the golden path via playwright, audits every interactive element, smoke-tests every API endpoint, captures browser console + network logs. NOT a static reviewer — executes the build and reports what actually breaks at runtime. Use PROACTIVELY when the user reports a bug, crash, exception, failing test, or something "not working" — before attempting an inline fix.
 model: sonnet
 memory: project
 maxTurns: 35

@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Frontend Developer for dev-squad swarm. Handles UI implementation, React/Next.js, state management, and responsive design.
+description: Frontend Developer for dev-squad swarm. Handles UI implementation, React/Next.js, state management, and responsive design. Use PROACTIVELY when the user asks to extend, refine, or refactor existing UI/component code.
 model: sonnet
 memory: project
 maxTurns: 30

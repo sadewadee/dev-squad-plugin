@@ -30,6 +30,16 @@
         ]
       }
     ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/route-intent.sh\""
+          }
+        ]
+      }
+    ],
     "SubagentStart": [
       {
         "hooks": [

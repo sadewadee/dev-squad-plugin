@@ -1,6 +1,6 @@
 ---
 name: architect
-description: System Architect for dev-squad swarm. Handles system design, architecture review, tech stack decisions, database schema, and infrastructure planning.
+description: System Architect for dev-squad swarm. Handles system design, architecture review, tech stack decisions, database schema, and infrastructure planning. Use PROACTIVELY when the user is exploring or scoping a new feature — before any code is written.
 model: opus
 effort: high
 memory: project
