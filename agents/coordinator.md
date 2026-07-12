@@ -576,7 +576,7 @@ Agent tool:
 - isolation: "worktree" (for parallel implementation work)
 ```
 
-**Communication:** Use SendMessage to resume subagents.
+**Communication:** Subagents are one-shot — collect each agent's return value; to continue work, dispatch a fresh subagent with the prior context. `SendMessage`/`message`/`broadcast` apply only to Mode A teammates, NOT to these plain subagents (dispatched by `subagent_type` with no `name`, they are not addressable). Attaching a `name` to make them addressable turns them into teammates — and if you (coordinator) are yourself running as a teammate, that trips "Teammates cannot spawn other teammates — the team roster is flat".
 **Task tracking:** TodoWrite for progress.
 **Quality gates:** SubagentStop hook checks workflow completion.
 

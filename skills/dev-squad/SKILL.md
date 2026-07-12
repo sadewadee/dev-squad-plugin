@@ -946,8 +946,9 @@ Agents use two communication modes based on priority:
 | P2-P3 | **Mediated** | Agent → Coordinator → Agent | Code quality, suggestions, non-blocking requests |
 
 ### Communication Channels
-1. **SendMessage tool**: Direct agent-to-agent messaging (P0-P1)
-2. **SendMessage to coordinator**: Mediated routing (P2-P3)
+> Channels 1–2 (`SendMessage`) require **named teammates** and apply ONLY to **Mode A (Agent Teams)**. In **Mode B (Subagent Fan-Out)** — the default — dispatched agents are one-shot subagents that report back only via their return value; there is nothing to `SendMessage`. Do not attach a `name` to make them addressable: that converts them to teammates, and a coordinator already running as a teammate cannot spawn teammates (flat roster).
+1. **SendMessage tool** (Mode A only): Direct agent-to-agent messaging (P0-P1)
+2. **SendMessage to coordinator** (Mode A only): Mediated routing (P2-P3)
 3. **Agent tool**: For dispatching new work assignments
 4. **Shared context**: Files, PRs, issues
 
