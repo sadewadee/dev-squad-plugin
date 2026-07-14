@@ -70,10 +70,33 @@ if [ ! -f ".dev-squad/staging-env" ] && printf '%s' "$COMMAND" | grep -Eqw 'ipta
 import sys, re, os, shlex
 cmd = sys.argv[1] if len(sys.argv) > 1 else ""
 SIMPLE = {"iptables", "ip6tables", "nft", "pkill"}
+def segments(c):
+    # Tokenize each line quote-awarely so shell operators INSIDE quotes
+    # (e.g. grep -E "a|pkill|b") are NOT mistaken for command separators —
+    # that false-positived and blocked harmless greps. punctuation_chars
+    # splits real operators off even without surrounding whitespace, so
+    # unquoted `x;pkill` still separates correctly.
+    segs = []
+    for line in c.split("\n"):
+        try:
+            lex = shlex.shlex(line, posix=True, punctuation_chars=True)
+            lex.whitespace_split = True
+            toks = list(lex)
+        except Exception:
+            for s in re.split(r"&&|\|\||\||;", line):
+                w = s.split()
+                if w: segs.append(w)
+            continue
+        cur = []
+        for t in toks:
+            if t and set(t) <= set("|&;<>()"):
+                if cur: segs.append(cur); cur = []
+            else:
+                cur.append(t)
+        if cur: segs.append(cur)
+    return segs
 def hit(c):
-    for seg in re.split(r"&&|\|\||\||;|\n", c):
-        try: toks = shlex.split(seg)
-        except Exception: toks = seg.split()
+    for toks in segments(c):
         i = 0
         while i < len(toks) and (re.match(r"^[A-Za-z_]\w*=", toks[i]) or toks[i] in ("sudo", "env", "nohup", "time", "exec", "command")):
             i += 1
