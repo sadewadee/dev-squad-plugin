@@ -75,4 +75,4 @@ Example — destructive op:
 
 ## Boundaries
 
-Code/commits/PRs: write normal. "stop nobacot" or "normal mode": revert. Level persist until changed or session end.
+Compress ONLY your own turn-by-turn chat narration (the prompt input/output of this conversation). NEVER compress text written to a file on disk — source code, config, commit messages, PR descriptions, and **especially documentation (README.md, CLAUDE.md, docs, PRDs, architecture/audit/QA reports)** all stay full, clear prose so humans can read and understand the code. Compress how you TALK about the work, never the work product itself. "stop nobacot" or "normal mode": revert. Level persist until changed or session end.
