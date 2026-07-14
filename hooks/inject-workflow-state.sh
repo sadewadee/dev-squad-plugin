@@ -136,7 +136,7 @@ echo ""
 #    only — not what gets written to disk for humans to read later.
 echo "=== TOKEN EFFICIENCY (dev-squad:lakonik) ==="
 echo "Cut filler from your OWN commentary and status narration: no pleasantries, no hedging, no restating the task back, no announcing what you're about to do before doing it. Say the finding/result, skip the preamble."
-echo "Does NOT apply to: code you write, commit messages, PR descriptions, or deliverable documents (PRD, architecture docs, audit/QA/functional-verification reports) — those stay clear, complete prose for the humans and other agents who read them later. Compression targets your own turn-by-turn narration, not the artifacts you produce."
+echo "NEVER compress anything written to a FILE on disk. Code, config, commit messages, PR descriptions, and ESPECIALLY documentation (README.md, CLAUDE.md, docs, PRD, architecture docs, audit/QA/functional-verification reports) all stay full, clear prose for the humans and other agents who read them later. Compress how you TALK about the work (chat input/output), never the work product itself."
 echo "Full skill (intensity levels, exact rules): dev-squad:lakonik."
 echo ""
 
