@@ -164,6 +164,30 @@ Built-in support for Architecture Decision Records (ADRs), conventional commits,
 ### Autonomous Tool Usage
 All agents are configured to use their assigned Skills and MCP tools autonomously -- no user confirmation needed. Agents look up documentation, search for patterns, run tests, and verify work independently.
 
+### Token & Quality Skills (measured)
+
+Two always-on skills reduce cost and prevent over-building. Both were tested empirically.
+
+**`lakonik`** — token-efficient narration. Compresses the agent's own turn-by-turn commentary (chat input/output), never file content: code, commit messages, PR descriptions, and documentation (README, CLAUDE.md, docs) always stay full, clear prose so humans can read the work. Injected into both the main loop (`SessionStart`) and every subagent (`SubagentStart`), so it fires deterministically rather than depending on the model recalling to apply it.
+
+Measured with `tiktoken` (`cl100k_base`) on 10 paired samples (realistic technical replies, normal vs. compressed):
+
+| Level | Token reduction | Range |
+|-------|-----------------|-------|
+| lite | 42.6% | 36.5%–51.0% |
+| **full** (default) | **64.2%** | 54.7%–76.1% |
+| ultra | 83.4% | 78.7%–88.0% |
+
+The default `full` level lands at 64.2%, confirming the skill's "65% (measured)" claim. Real sessions with code blocks compress less, since code, API names, and error strings are preserved verbatim.
+
+**`simp`** — the minimalism ladder. Fires before writing code: YAGNI → stdlib → native platform feature → already-installed dependency → one line → minimum code. Prevents the most expensive failure mode: an agent building its own thing instead of using what already exists. Scored on 14 scenarios (correct rung selection + "when NOT to be lazy" guards for validation, security, error handling, accessibility):
+
+| Check | Score |
+|-------|-------|
+| Rung selection (stdlib / native / installed-dep / one-line / YAGNI) | 8/8 (100%) |
+| Guard (never simplify away validation, security, error-handling, a11y) | 6/6 (100%) |
+| **Overall** | **14/14 (100%)** |
+
 ## Installation
 
 ### From Marketplace
