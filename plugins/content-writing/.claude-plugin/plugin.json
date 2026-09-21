@@ -1,0 +1,17 @@
+{
+  "name": "content-writing",
+  "description": "Blog article production and content-audit flow with a copywriting-quality layer: message brief, framework selection, answer-first leads, benefit translation, objection handling, CTA specificity, and a 49-test content validator.",
+  "version": "1.0.0",
+  "author": {
+    "name": "sadewadee"
+  },
+  "license": "MIT",
+  "keywords": [
+    "content-writing",
+    "copywriting",
+    "content-audit",
+    "seo-writing",
+    "e-e-a-t",
+    "validator"
+  ]
+}

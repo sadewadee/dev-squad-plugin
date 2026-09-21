@@ -13,6 +13,15 @@
       "author": {
         "name": "sadewadee"
       }
+    },
+    {
+      "name": "content-writing",
+      "description": "Blog article production and content-audit flow with a copywriting-quality layer: message brief, framework selection, answer-first leads, benefit translation, objection handling, CTA specificity, and a 49-test content validator.",
+      "version": "1.0.0",
+      "source": "./plugins/content-writing",
+      "author": {
+        "name": "sadewadee"
+      }
     }
   ]
 }
